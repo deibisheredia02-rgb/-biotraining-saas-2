@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioTraining SaaS - Automatización de Marketing sin Código</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="glow-bg"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <img src="static/images/logo.png" alt="BioTraining Logo">
+                <div class="logo-text">
+                    <span>BioTraining</span>
+                    <span class="logo-subtitle">CONSULTORES</span>
+                </div>
+            </div>
+
+            <!-- Desktop Nav -->
+            <div class="nav-links desktop-only">
+                <a href="#inicio" data-i18n="nav_home">Inicio</a>
+                <a href="#features" data-i18n="nav_features">Características</a>
+                <a href="#pricing" data-i18n="nav_pricing">Precios</a>
+            </div>
+            <div class="nav-actions desktop-only">
+                <div class="lang-selector">
+                    <button class="lang-btn active" onclick="setLanguage('es')">ES</button>
+                    <span class="lang-separator">|</span>
+                    <button class="lang-btn" onclick="setLanguage('en')">EN</button>
+                </div>
+                <a href="login.html" class="btn btn-text" data-i18n="nav_login">Iniciar Sesión</a>
+                <a href="register.html" class="btn btn-primary"><span data-i18n="nav_trial">Prueba Gratis</span> 🚀</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div class="mobile-menu" id="mobileMenu">
+            <div class="mobile-menu-header">
+                <div class="logo">
+                    <img src="static/images/logo.png" alt="BioTraining Logo" style="height: 40px;">
+                    <div class="logo-text">
+                        <span style="font-size: 1.2rem;">BioTraining</span>
+                    </div>
+                </div>
+                <button class="close-menu-btn" onclick="toggleMobileMenu()">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="mobile-links">
+                <a href="#inicio" onclick="toggleMobileMenu()" data-i18n="nav_home">Inicio</a>
+                <a href="#features" onclick="toggleMobileMenu()" data-i18n="nav_features">Características</a>
+                <a href="#pricing" onclick="toggleMobileMenu()" data-i18n="nav_pricing">Precios</a>
+            </div>
+            <div class="mobile-actions">
+                <div class="lang-selector" style="justify-content: center; margin: 0 0 20px 0;">
+                    <button class="lang-btn active" onclick="setLanguage('es')">ES</button>
+                    <span class="lang-separator">|</span>
+                    <button class="lang-btn" onclick="setLanguage('en')">EN</button>
+                </div>
+                <a href="login.html" class="btn btn-outline full-width" style="margin-bottom: 15px;"
+                    data-i18n="nav_login">Iniciar Sesión</a>
+                <a href="register.html" class="btn btn-primary full-width"><span data-i18n="nav_trial">Prueba
+                        Gratis</span> 🚀</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="container hero-content">
+            <div class="badge">
+                <span class="badge-icon">📈</span>
+                <span data-i18n="hero_badge">Ahorra hasta 70% vs. HubSpot</span>
+            </div>
+
+            <h1 class="hero-title">
+                <span data-i18n="hero_title_1">Automatiza tu Marketing Digital</span> <br />
+                <span class="text-gradient" data-i18n="hero_title_2">sin Código</span>
+            </h1>
+
+            <p class="hero-subtitle" data-i18n="hero_subtitle">
+                Potente plataforma SaaS impulsada por IA y n8n para optimizar todas
+                tus campañas de marketing sin necesidad de programación.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="register.html" class="btn btn-primary btn-lg" data-i18n="btn_start_free">Empezar Gratis - 14
+                    días</a>
+                <a href="dashboard.html" class="btn btn-outline btn-lg" data-i18n="btn_demo">Ver Demo</a>
+            </div>
+
+            <div class="social-proof" data-i18n="hero_social_proof">
+                Más de 100+ empresas confían en nosotros - Sin tarjeta de crédito
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">1,000+</div>
+                    <div class="stat-label" data-i18n="stat_campaigns">Campañas Activas</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">50K+</div>
+                    <div class="stat-label" data-i18n="stat_emails">Emails Enviados/día</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">99.9%</div>
+                    <div class="stat-label" data-i18n="stat_uptime">Uptime</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label" data-i18n="stat_support">Soporte</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it Works -->
+    <section class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-i18n="how_title">Cómo Funciona</h2>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <div class="step-icon"><i class="fa-solid fa-wrench"></i></div>
+                    <h3 data-i18n="step1_title">Conecta tus Herramientas</h3>
+                    <p data-i18n="step1_desc">Integra tus plataformas favoritas como Salesforce, Mailchimp, y más.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <div class="step-icon"><i class="fa-solid fa-network-wired"></i></div>
+                    <h3 data-i18n="step2_title">Crea tu Workflow</h3>
+                    <p data-i18n="step2_desc">Diseña automatizaciones inteligentes en una sola línea de código.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <div class="step-icon"><i class="fa-solid fa-rocket"></i></div>
+                    <h3 data-i18n="step3_title">Automatiza y Crece</h3>
+                    <p data-i18n="step3_desc">Lanza tus campañas y observa cómo tu negocio escala automáticamente.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Grid -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-i18n="features_title">Features</h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-regular fa-envelope"></i></div>
+                    <h3 data-i18n="feat_email_title">Email Marketing</h3>
+                    <p data-i18n="feat_email_desc">Crea, automatiza y envía campañas de correo electrónico
+                        personalizadas.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-share-nodes"></i></div>
+                    <h3 data-i18n="feat_social_title">Redes Sociales</h3>
+                    <p data-i18n="feat_social_desc">Programa y gestiona todas tus publicaciones en múltiples
+                        plataformas.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-filter"></i></div>
+                    <h3 data-i18n="feat_nurturing_title">Lead Nurturing</h3>
+                    <p data-i18n="feat_nurturing_desc">Nutre tus prospectos automáticamente a través del embudo de
+                        ventas.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-database"></i></div>
+                    <h3 data-i18n="feat_crm_title">Integración CRM</h3>
+                    <p data-i18n="feat_crm_desc">Sincroniza actos de clientes en tiempo real con tu CRM existente.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-brain"></i></div>
+                    <h3 data-i18n="feat_ai_title">Analítica con IA</h3>
+                    <p data-i18n="feat_ai_desc">Obtén insights impulsados por inteligencia artificial para mejorar el
+                        rendimiento.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-sitemap"></i></div>
+                    <h3 data-i18n="feat_workflow_title">Workflows No-Code</h3>
+                    <p data-i18n="feat_workflow_desc">Construye flujos de trabajo complejos visualmente y sin esfuerzo.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-i18n="testimonials_title">Lo que dicen nuestros clientes</h2>
+                <div class="stars">★★★★★ <span style="font-size: 0.8rem; opacity: 0.7;">4.9/5</span></div>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="quote" data-i18n="test1_quote">"BioTraining ha transformado nuestro marketing.
+                        ¡Increíblemente fácil de usar!"</p>
+                    <div class="author">
+                        <div class="avatar">MG</div>
+                        <div class="author-info">
+                            <strong>Maria Garcia</strong>
+                            <span>CMO, StartupX</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="quote" data-i18n="test2_quote">"Ahorramos horas cada semana gracias a sus
+                        automatizaciones. Soporte de primera."</p>
+                    <div class="author">
+                        <div class="avatar">CL</div>
+                        <div class="author-info">
+                            <strong>Carlos López</strong>
+                            <span>Fundador, TechNova</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="quote" data-i18n="test3_quote">"La mejor inversión para nuestro crecimiento. Los
+                        resultados hablan por sí solos."</p>
+                    <div class="author">
+                        <div class="avatar">AR</div>
+                        <div class="author-info">
+                            <strong>Ana Rodríguez</strong>
+                            <span>Dir. Marketing, GrowthInc</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-i18n="pricing_title">Precios</h2>
+            </div>
+            <div class="pricing-grid">
+                <!-- Basic Plan -->
+                <div class="pricing-card">
+                    <h3 data-i18n="plan_basic">Básico</h3>
+                    <div class="price">$49<span data-i18n="per_month">/mes</span></div>
+                    <p class="plan-desc" data-i18n="plan_basic_desc">Perfecto para empezar.</p>
+                    <ul class="features-list">
+                        <li>✓ 1,000 Contactos</li>
+                        <li>✓ Emails Ilimitados</li>
+                        <li>✓ 2 Workflows</li>
+                        <li>✓ Soporte Email</li>
+                    </ul>
+                    <button class="btn btn-outline full-width" data-i18n="btn_start_now">Empezar Ahora</button>
+                </div>
+
+                <!-- Pro Plan (Popular) -->
+                <div class="pricing-card popular">
+                    <div class="popular-badge" data-i18n="badge_popular">MÁS POPULAR</div>
+                    <h3>Pro</h3>
+                    <div class="price">$149<span data-i18n="per_month">/mes</span></div>
+                    <p class="plan-desc" data-i18n="plan_pro_desc">Para equipos en crecimiento.</p>
+                    <ul class="features-list">
+                        <li>✓ 10,000 Contactos</li>
+                        <li>✓ Emails Ilimitados</li>
+                        <li>✓ 20 Workflows</li>
+                        <li>✓ Soporte Prioritario</li>
+                        <li>✓ Analítica Avanzada</li>
+                    </ul>
+                    <button class="btn btn-primary full-width" data-i18n="btn_start_now">Empezar Ahora</button>
+                </div>
+
+                <!-- Enterprise Plan -->
+                <div class="pricing-card">
+                    <h3 data-i18n="plan_enterprise">Empresa</h3>
+                    <div class="price" data-i18n="price_custom">Personalizado</div>
+                    <p class="plan-desc" data-i18n="plan_ent_desc">Soluciones a gran escala.</p>
+                    <ul class="features-list">
+                        <li>✓ Contactos Ilimitados</li>
+                        <li>✓ Emails Ilimitados</li>
+                        <li>✓ Workflows Ilimitados</li>
+                        <li>✓ Gerente de Cuenta Dedicado</li>
+                        <li>✓ Integraciones API</li>
+                    </ul>
+                    <button class="btn btn-outline full-width" data-i18n="btn_contact_sales">Contactar Ventas</button>
+                </div>
+            </div>
+            <p class="pricing-note" data-i18n="pricing_note">14 días gratis • Sin tarjeta para todos los planes.</p>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-i18n="faq_title">Preguntas Frecuentes</h2>
+            </div>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary><span data-i18n="faq_1_q">¿Necesito saber programar?</span> <i
+                            class="fa-solid fa-chevron-down"></i></summary>
+                    <p data-i18n="faq_1_a">No, BioTraining está diseñado para ser utilizado sin conocimientos de código.
+                    </p>
+                </details>
+                <details class="faq-item">
+                    <summary><span data-i18n="faq_2_q">¿Puedo cancelar en cualquier momento?</span> <i
+                            class="fa-solid fa-chevron-down"></i></summary>
+                    <p data-i18n="faq_2_a">Sí, puedes cancelar tu suscripción en cualquier momento desde tu panel.</p>
+                </details>
+                <details class="faq-item">
+                    <summary><span data-i18n="faq_3_q">¿Qué integraciones ofrecen?</span> <i
+                            class="fa-solid fa-chevron-down"></i></summary>
+                    <p data-i18n="faq_3_a">Ofrecemos integraciones con más de 1000 aplicaciones populares, incluyendo
+                        grandes CRMs, email y más.</p>
+                </details>
+                <details class="faq-item">
+                    <summary><span data-i18n="faq_4_q">¿Tienen un programa de afiliados?</span> <i
+                            class="fa-solid fa-chevron-down"></i></summary>
+                    <p data-i18n="faq_4_a">Sí, tenemos un programa de afiliados con comisiones atractivas. Contáctanos
+                        para más detalles.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="cta final-cta">
+        <div class="container cta-content-wrapper">
+            <div class="cta-inner">
+                <h2 data-i18n="cta_ready">¿Listo para automatizar tu marketing?</h2>
+                <p data-i18n="cta_join">Únete a más de 100 empresas que ya están creciendo con BioTraining.</p>
+                <button class="btn btn-primary btn-lg" data-i18n="btn_start_free_2">Empezar Gratis - 14 días de
+                    prueba</button>
+                <div class="small-proof" data-i18n="cta_proof">
+                    ✓ No requiere tarjeta • Cancela cuando quieras • Soporte en español
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col brand-col">
+                <div class="logo">
+                    <img src="static/images/logo.png" alt="BioTraining Logo" style="height: 30px;">
+                    <span>BioTraining</span>
+                </div>
+                <p data-i18n="footer_desc">BioTraining: La plataforma líder de automatización de marketing.</p>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer_prod">Producto</h4>
+                <a href="#" data-i18n="nav_features">Características</a>
+                <a href="#" data-i18n="footer_integrations">Integraciones</a>
+                <a href="#" data-i18n="nav_pricing">Precios</a>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer_company">Empresa</h4>
+                <a href="#" data-i18n="footer_about">Sobre Nosotros</a>
+                <a href="#" data-i18n="footer_blog">Blog</a>
+                <a href="#" data-i18n="footer_careers">Carreras</a>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer_legal">Legal</h4>
+                <a href="#" data-i18n="footer_terms">Términos de Uso</a>
+                <a href="#" data-i18n="footer_privacy">Política de Privacidad</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const translations = {
+            es: {
+                nav_home: "Inicio",
+                nav_features: "Características",
+                nav_pricing: "Precios",
+                nav_login: "Iniciar Sesión",
+                nav_trial: "Prueba Gratis",
+                hero_badge: "Ahorra hasta 70% vs. HubSpot",
+                hero_title_1: "Automatiza tu Marketing Digital",
+                hero_title_2: "sin Código",
+                hero_subtitle: "Potente plataforma SaaS impulsada por IA y n8n para optimizar todas tus campañas de marketing sin necesidad de programación.",
+                btn_start_free: "Empezar Gratis - 14 días",
+                btn_demo: "Ver Demo",
+                hero_social_proof: "Más de 100+ empresas confían en nosotros - Sin tarjeta de crédito",
+                stat_campaigns: "Campañas Activas",
+                stat_emails: "Emails Enviados/día",
+                stat_uptime: "Uptime",
+                stat_support: "Soporte",
+                how_title: "Cómo Funciona",
+                step1_title: "Conecta tus Herramientas",
+                step1_desc: "Integra tus plataformas favoritas como Salesforce, Mailchimp, y más.",
+                step2_title: "Crea tu Workflow",
+                step2_desc: "Diseña automatizaciones inteligentes en una sola línea de código.",
+                step3_title: "Automatiza y Crece",
+                step3_desc: "Lanza tus campañas y observa cómo tu negocio escala automáticamente.",
+                features_title: "Funcionalidades",
+                feat_email_title: "Email Marketing",
+                feat_email_desc: "Crea, automatiza y envía campañas de correo electrónico personalizadas.",
+                feat_social_title: "Redes Sociales",
+                feat_social_desc: "Programa y gestiona todas tus publicaciones en múltiples plataformas.",
+                feat_nurturing_title: "Lead Nurturing",
+                feat_nurturing_desc: "Nutre tus prospectos automáticamente a través del embudo de ventas.",
+                feat_crm_title: "Integración CRM",
+                feat_crm_desc: "Sincroniza actos de clientes en tiempo real con tu CRM existente.",
+                feat_ai_title: "Analítica con IA",
+                feat_ai_desc: "Obtén insights impulsados por inteligencia artificial para mejorar el rendimiento.",
+                feat_workflow_title: "Workflows No-Code",
+                feat_workflow_desc: "Construye flujos de trabajo complejos visualmente y sin esfuerzo.",
+                testimonials_title: "Lo que dicen nuestros clientes",
+                test1_quote: "\"BioTraining ha transformado nuestro marketing. ¡Increíblemente fácil de usar!\"",
+                test2_quote: "\"Ahorramos horas cada semana gracias a sus automatizaciones. Soporte de primera.\"",
+                test3_quote: "\"La mejor inversión para nuestro crecimiento. Los resultados hablan por sí solos.\"",
+                pricing_title: "Precios",
+                plan_basic: "Básico",
+                per_month: "/mes",
+                plan_basic_desc: "Perfecto para empezar.",
+                btn_start_now: "Empezar Ahora",
+                badge_popular: "MÁS POPULAR",
+                plan_pro_desc: "Para equipos en crecimiento.",
+                plan_enterprise: "Empresa",
+                price_custom: "Personalizado",
+                plan_ent_desc: "Soluciones a gran escala.",
+                btn_contact_sales: "Contactar Ventas",
+                pricing_note: "14 días gratis • Sin tarjeta para todos los planes.",
+                faq_title: "Preguntas Frecuentes",
+                faq_1_q: "¿Necesito saber programar?",
+                faq_1_a: "No, BioTraining está diseñado para ser utilizado sin conocimientos de código.",
+                faq_2_q: "¿Puedo cancelar en cualquier momento?",
+                faq_2_a: "Sí, puedes cancelar tu suscripción en cualquier momento desde tu panel.",
+                faq_3_q: "¿Qué integraciones ofrecen?",
+                faq_3_a: "Ofrecemos integraciones con más de 1000 aplicaciones populares, incluyendo grandes CRMs, email y más.",
+                faq_4_q: "¿Tienen un programa de afiliados?",
+                faq_4_a: "Sí, tenemos un programa de afiliados con comisiones atractivas. Contáctanos para más detalles.",
+                cta_ready: "¿Listo para automatizar tu marketing?",
+                cta_join: "Únete a más de 100 empresas que ya están creciendo con BioTraining.",
+                btn_start_free_2: "Empezar Gratis - 14 días de prueba",
+                cta_proof: "✓ No requiere tarjeta • Cancela cuando quieras • Soporte en español",
+                footer_desc: "BioTraining: La plataforma líder de automatización de marketing.",
+                footer_prod: "Producto",
+                footer_integrations: "Integraciones",
+                footer_company: "Empresa",
+                footer_about: "Sobre Nosotros",
+                footer_blog: "Blog",
+                footer_careers: "Carreras",
+                footer_legal: "Legal",
+                footer_terms: "Términos de Uso",
+                footer_privacy: "Política de Privacidad"
+            },
+            en: {
+                nav_home: "Home",
+                nav_features: "Features",
+                nav_pricing: "Pricing",
+                nav_login: "Login",
+                nav_trial: "Free Trial",
+                hero_badge: "Save up to 70% vs. HubSpot",
+                hero_title_1: "Automate your Digital Marketing",
+                hero_title_2: "No-Code",
+                hero_subtitle: "Powerful SaaS platform powered by AI and n8n to optimize all your marketing campaigns without coding.",
+                btn_start_free: "Start Free - 14 Days",
+                btn_demo: "View Demo",
+                hero_social_proof: "Trusted by 100+ standout companies - No credit card required",
+                stat_campaigns: "Active Campaigns",
+                stat_emails: "Emails Sent/day",
+                stat_uptime: "Uptime",
+                stat_support: "Support",
+                how_title: "How It Works",
+                step1_title: "Connect Your Tools",
+                step1_desc: "Integrate your favorite platforms like Salesforce, Mailchimp, and more.",
+                step2_title: "Create Your Workflow",
+                step2_desc: "Design intelligent automations in a single line of code.",
+                step3_title: "Automate and Grow",
+                step3_desc: "Launch your campaigns and watch your business scale automatically.",
+                features_title: "Features",
+                feat_email_title: "Email Marketing",
+                feat_email_desc: "Create, automate, and send personalized email campaigns.",
+                feat_social_title: "Social Media",
+                feat_social_desc: "Schedule and manage all your posts across multiple platforms.",
+                feat_nurturing_title: "Lead Nurturing",
+                feat_nurturing_desc: "Nurture your leads automatically through the sales funnel.",
+                feat_crm_title: "CRM Integration",
+                feat_crm_desc: "Sync client actions in real-time with your existing CRM.",
+                feat_ai_title: "AI Analytics",
+                feat_ai_desc: "Get AI-driven insights to improve performance.",
+                feat_workflow_title: "No-Code Workflows",
+                feat_workflow_desc: "Build complex workflows visually and effortlessly.",
+                testimonials_title: "What Our Customers Say",
+                test1_quote: "\"BioTraining has transformed our marketing. Incredibly easy to use!\"",
+                test2_quote: "\"We save hours every week thanks to their automations. Top-notch support.\"",
+                test3_quote: "\"The best investment for our growth. The results speak for themselves.\"",
+                pricing_title: "Pricing",
+                plan_basic: "Basic",
+                per_month: "/mo",
+                plan_basic_desc: "Perfect to start.",
+                btn_start_now: "Start Now",
+                badge_popular: "MOST POPULAR",
+                plan_pro_desc: "For growing teams.",
+                plan_enterprise: "Enterprise",
+                price_custom: "Custom",
+                plan_ent_desc: "Large-scale solutions.",
+                btn_contact_sales: "Contact Sales",
+                pricing_note: "14 days free • No card required for all plans.",
+                faq_title: "Frequently Asked Questions",
+                faq_1_q: "Do I need to know how to code?",
+                faq_1_a: "No, BioTraining is designed to be used without coding knowledge.",
+                faq_2_q: "Can I cancel at any time?",
+                faq_2_a: "Yes, you can cancel your subscription at any time from your dashboard.",
+                faq_3_q: "What integrations do you offer?",
+                faq_3_a: "We offer integrations with over 1000 popular apps, including major CRMs, email, and more.",
+                faq_4_q: "Do you have an affiliate program?",
+                faq_4_a: "Yes, we have an affiliate program with attractive commissions. Contact us for details.",
+                cta_ready: "Ready to automate your marketing?",
+                cta_join: "Join over 100 companies already growing with BioTraining.",
+                btn_start_free_2: "Start Free - 14-day trial",
+                cta_proof: "✓ No card required • Cancel anytime • Support in English/Spanish",
+                footer_desc: "BioTraining: The leading marketing automation platform.",
+                footer_prod: "Product",
+                footer_integrations: "Integrations",
+                footer_company: "Company",
+                footer_about: "About Us",
+                footer_blog: "Blog",
+                footer_careers: "Careers",
+                footer_legal: "Legal",
+                footer_terms: "Terms of Use",
+                footer_privacy: "Privacy Policy"
+            }
+        };
+
+        function setLanguage(lang) {
+            // Update Text
+            const elements = document.querySelectorAll('[data-i18n]');
+            elements.forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    el.innerText = translations[lang][key];
+                }
+            });
+
+            // Update Buttons State
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                const isEs = (btn.innerText.trim() === 'ES' && lang === 'es');
+                const isEn = (btn.innerText.trim() === 'EN' && lang === 'en');
+
+                if (isEs || isEn) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            // Toggle active class
+            if (menu.style.display === 'flex') {
+                menu.style.opacity = '0';
+                setTimeout(() => {
+                    menu.style.display = 'none';
+                }, 300);
+            } else {
+                menu.style.display = 'flex';
+                setTimeout(() => {
+                    menu.style.opacity = '1';
+                }, 10);
+            }
+        }
+    </script>
+</body>
+
+</html>

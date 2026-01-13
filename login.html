@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - BioTraining</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="glow-bg"></div>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="logo" style="justify-content: center; margin-bottom: 30px;">
+                <img src="static/images/logo.png" alt="BioTraining" style="height: 50px;">
+            </div>
+
+            <h2 style="margin-bottom: 10px;">¡Hola de nuevo!</h2>
+            <p style="color: var(--text-muted); margin-bottom: 30px;">Ingresa a tu cuenta para gestionar tus campañas.
+            </p>
+
+            <form action="dashboard.html">
+                <input type="email" class="auth-input" placeholder="correo@empresa.com" required
+                    value="demo@biotraining.com">
+                <input type="password" class="auth-input" placeholder="••••••••" required value="password123">
+
+                <button type="submit" class="btn btn-primary full-width" style="margin-top: 10px;">
+                    Iniciar Sesión
+                </button>
+            </form>
+
+            <div class="auth-divider">o ingresa con</div>
+
+            <button class="btn btn-outline full-width" style="margin-bottom: 20px;">
+                <img src="https://www.svgrepo.com/show/475656/google-color.svg"
+                    style="width: 20px; margin-right: 10px;"> Google
+            </button>
+
+            <p style="font-size: 0.9rem;">
+                ¿No tienes cuenta? <a href="register.html" style="color: var(--primary);">Regístrate gratis</a>
+            </p>
+        </div>
+    </div>
+</body>
+
+</html>

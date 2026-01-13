@@ -1,0 +1,8 @@
+flet
+pydantic
+pydantic-settings
+sqlalchemy
+redis
+python-dotenv
+bcrypt
+requests

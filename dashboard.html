@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioTraining SaaS - Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <div class="logo">
+                    <img src="static/images/logo.png" alt="BioTraining Logo">
+                    <div class="logo-text">
+                        <span style="font-size: 1.2rem;">BioTraining</span>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="#" class="menu-item active"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+                <a href="#" class="menu-item"><i class="fa-regular fa-paper-plane"></i> Campañas</a>
+                <a href="#" class="menu-item"><i class="fa-solid fa-users"></i> Contactos</a>
+                <a href="#" class="menu-item"><i class="fa-solid fa-robot"></i> Workflows</a>
+                <a href="#" class="menu-item"><i class="fa-solid fa-chart-line"></i> Analítica</a>
+                <a href="#" class="menu-item"><i class="fa-solid fa-plug"></i> Integraciones</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="#" class="menu-item"><i class="fa-solid fa-gear"></i> Configuración</a>
+                <a href="index.html" class="menu-item"><i class="fa-solid fa-right-from-bracket"></i> Cerrar Sesión</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div>
+                    <h2>Hola, Deibi 👋</h2>
+                    <p style="color: var(--text-muted);">Aquí tienes el resumen de hoy.</p>
+                </div>
+                <div class="user-profile">
+                    <button class="btn btn-primary btn-sm" onclick="openModal('newCampaignModal')"><i
+                            class="fa-solid fa-plus"></i> Nueva Campaña</button>
+                    <div class="user-avatar">D</div>
+                </div>
+            </header>
+
+            <!-- Metrics Grid -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <div class="metric-icon" style="color: #60A5FA;"><i class="fa-regular fa-envelope"></i></div>
+                        <span class="metric-change text-success">+12%</span>
+                    </div>
+                    <div class="metric-value">12,458</div>
+                    <div class="stat-label">Emails Enviados</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <div class="metric-icon" style="color: #34D399;"><i class="fa-regular fa-eye"></i></div>
+                        <span class="metric-change text-success">+5.3%</span>
+                    </div>
+                    <div class="metric-value">34.2%</div>
+                    <div class="stat-label">Tasa de Apertura</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <div class="metric-icon" style="color: #F87171;"><i class="fa-solid fa-arrow-pointer"></i></div>
+                        <span class="metric-change text-danger">-2.1%</span>
+                    </div>
+                    <div class="metric-value">4.8%</div>
+                    <div class="stat-label">Click Rate</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <div class="metric-icon" style="color: #FBBF24;"><i class="fa-solid fa-dollar-sign"></i></div>
+                        <span class="metric-change text-success">+18%</span>
+                    </div>
+                    <div class="metric-value">342%</div>
+                    <div class="stat-label">ROI Total</div>
+                </div>
+            </div>
+
+            <!-- Recent Campaigns -->
+            <div class="table-card">
+                <div class="table-header">
+                    <h3>Campañas Recientes</h3>
+                    <button class="btn btn-outline btn-sm">Ver Todas</button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Estado</th>
+                            <th>Enviados</th>
+                            <th>Aperturas</th>
+                            <th>Fecha</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Newsletter Enero</td>
+                            <td><span class="status-badge status-active">Activa</span></td>
+                            <td>5,200</td>
+                            <td>1,840 (35%)</td>
+                            <td>Hace 2 horas</td>
+                            <td><i class="fa-solid fa-ellipsis" style="cursor: pointer; color: var(--text-muted);"></i>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Promo Descuento</td>
+                            <td><span class="status-badge status-active">Activa</span></td>
+                            <td>12,500</td>
+                            <td>3,100 (24%)</td>
+                            <td>Ayer</td>
+                            <td><i class="fa-solid fa-ellipsis" style="cursor: pointer; color: var(--text-muted);"></i>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Bienvenida Usuarios</td>
+                            <td><span class="status-badge status-active">Auto</span></td>
+                            <td>850</td>
+                            <td>620 (72%)</td>
+                            <td>Continuo</td>
+                            <td><i class="fa-solid fa-ellipsis" style="cursor: pointer; color: var(--text-muted);"></i>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Lanzamiento V2</td>
+                            <td><span class="status-badge status-draft">Borrador</span></td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>Creada hace 1d</td>
+                            <td><i class="fa-solid fa-ellipsis" style="cursor: pointer; color: var(--text-muted);"></i>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="section-header" style="text-align: left; margin-bottom: 20px;">
+                <h3>Acciones Rápidas con n8n</h3>
+            </div>
+            <div class="features-grid" style="grid-template-columns: repeat(3, 1fr);">
+                <div class="metric-card" style="cursor: pointer; transition: transform 0.2s;">
+                    <div class="metric-icon" style="color: var(--primary); margin-bottom: 10px;"><i
+                            class="fa-solid fa-wand-magic-sparkles"></i></div>
+                    <h4>Generar Copy con IA</h4>
+                    <p style="font-size: 0.8rem; color: var(--text-muted);">Crea textos persuasivos para tus emails.</p>
+                </div>
+                <div class="metric-card" style="cursor: pointer; transition: transform 0.2s;">
+                    <div class="metric-icon" style="color: var(--primary); margin-bottom: 10px;"><i
+                            class="fa-solid fa-rocket"></i></div>
+                    <h4>Lanzar Secuencia</h4>
+                    <p style="font-size: 0.8rem; color: var(--text-muted);">Inicia un workflow pre-configurado.</p>
+                </div>
+                <div class="metric-card" style="cursor: pointer; transition: transform 0.2s;">
+                    <div class="metric-icon" style="color: var(--primary); margin-bottom: 10px;"><i
+                            class="fa-solid fa-file-import"></i></div>
+                    <h4>Importar Contactos</h4>
+                    <p style="font-size: 0.8rem; color: var(--text-muted);">Sube tu lista CSV o conecta CRM.</p>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Modal Nueva Campaña -->
+    <div class="modal-overlay" id="newCampaignModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Nueva Campaña</h3>
+                <button class="modal-close" onclick="closeModal('newCampaignModal')">&times;</button>
+            </div>
+            <form
+                onsubmit="event.preventDefault(); alert('¡Campaña creada con éxito! (Simulación)'); closeModal('newCampaignModal');">
+                <div class="form-group">
+                    <label class="form-label">Nombre de la Campaña</label>
+                    <input type="text" class="auth-input" placeholder="Ej: Promo Verano 2026" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Tipo</label>
+                    <div style="display: flex; gap: 10px;">
+                        <button type="button" class="btn btn-outline full-width"
+                            style="border-color: var(--primary);">Email</button>
+                        <button type="button" class="btn btn-outline full-width">Social</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Audiencia</label>
+                    <input type="text" class="auth-input" placeholder="Todos los contactos" value="Todos los contactos"
+                        readonly style="opacity: 0.7;">
+                </div>
+
+                <button type="submit" class="btn btn-primary full-width">Crear y Configurar Workflow</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Modal Logic
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.style.display = 'flex';
+            setTimeout(() => {
+                modal.classList.add('active');
+            }, 10);
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.remove('active');
+            setTimeout(() => {
+                modal.style.display = 'none';
+            }, 300);
+        }
+
+        // Close on clicking outside
+        window.onclick = function (event) {
+            if (event.target.classList.contains('modal-overlay')) {
+                closeModal(event.target.id);
+            }
+        }
+    </script>
+</body>
+
+</html>
